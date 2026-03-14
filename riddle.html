@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Riddle Game</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+
+      .nav-btn {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+        color: #764ba2;
+        font-weight: bold;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-btn.active {
+        background: #764ba2;
+        color: white;
+      }
+
+      .riddle-container {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .riddle-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid #f0f0f0;
+      }
+
+      .riddle-number {
+        background: #764ba2;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: bold;
+      }
+
+      .stats {
+        background: #667eea;
+        color: white;
+        padding: 8px 16px;
+        border-radius: 25px;
+        font-weight: bold;
+      }
+
+      .riddle {
+        font-size: 1.3rem;
+        margin-bottom: 30px;
+        color: #333;
+        line-height: 1.5;
+        text-align: center;
+      }
+
+      .hint-box {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+        display: none;
+      }
+
+      .hint-box.show {
+        display: block;
+      }
+
+      .hint-icon {
+        font-size: 1.2rem;
+        margin-right: 10px;
+      }
+
+      .input-container {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+
+      #answerInput {
+        flex: 1;
+        padding: 15px;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+      }
+
+      #answerInput:focus {
+        outline: none;
+        border-color: #764ba2;
+      }
+
+      .submit-btn {
+        padding: 15px 30px;
+        background: #764ba2;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(118, 75, 162, 0.4);
+      }
+
+      .feedback {
+        padding: 15px;
+        border-radius: 10px;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: bold;
+        display: none;
+      }
+
+      .feedback.show {
+        display: block;
+      }
+
+      .feedback.correct {
+        background: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+
+      .feedback.incorrect {
+        background: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+
+      .button-group {
+        display: flex;
+        gap: 10px;
+      }
+
+      .action-btn {
+        flex: 1;
+        padding: 12px;
+        background: #f8f9fa;
+        border: 2px solid #e9ecef;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .action-btn:hover {
+        background: #e9ecef;
+      }
+
+      .action-btn.primary {
+        background: #764ba2;
+        color: white;
+        border: none;
+      }
+
+      .action-btn.primary:hover {
+        background: #5a3d7e;
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🔍 Riddle Game</h1>
+
+      <div class="nav-buttons">
+        <a href="index.html" class="nav-btn">Home</a>
+        <a href="quiz.html" class="nav-btn">Quiz</a>
+        <a href="riddle.html" class="nav-btn active">Riddles</a>
+      </div>
+
+      <div class="riddle-container">
+        <div class="riddle-header">
+          <span class="riddle-number" id="riddleNumber">Riddle 1/5</span>
+          <span class="stats" id="stats">Solved: 0/5</span>
+        </div>
+
+        <div class="riddle" id="riddle">Loading...</div>
+
+        <div class="hint-box" id="hintBox">
+          <span class="hint-icon">💡</span>
+          <span id="hintText">Click Hint for help</span>
+        </div>
+
+        <div class="input-container">
+          <input
+            type="text"
+            id="answerInput"
+            placeholder="Type your answer..."
+          />
+          <button class="submit-btn" id="submitBtn">Submit</button>
+        </div>
+
+        <div class="feedback" id="feedback"></div>
+
+        <div class="button-group">
+          <button class="action-btn" id="hintBtn">💡 Hint</button>
+          <button class="action-btn primary" id="nextBtn">Next Riddle →</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Think carefully before answering!</p>
+      </div>
+    </div>
+
+    <script>
+      // Riddle Data
+      const riddles = [
+        {
+          question:
+            "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?",
+          answer: "echo",
+          hint: "When you shout in mountains, I reply back",
+        },
+        {
+          question:
+            "You measure my life in hours and I serve you by expiring. I'm quick when I'm thin and slow when I'm fat. The wind is my enemy. What am I?",
+          answer: "candle",
+          hint: "I provide light but melt away",
+        },
+        {
+          question:
+            "I have cities, but no houses. I have mountains, but no trees. I have water, but no fish. What am I?",
+          answer: "map",
+          hint: "You use me to find your way",
+        },
+        {
+          question: "What is so fragile that saying its name breaks it?",
+          answer: "silence",
+          hint: "The opposite of noise",
+        },
+        {
+          question:
+            "I have keys but no locks. I have space but no room. You can enter, but you cannot go outside. What am I?",
+          answer: "keyboard",
+          hint: "You use me to type",
+        },
+      ];
+
+      // Game State
+      let currentRiddle = 0;
+      let solvedCount = 0;
+      let solvedRiddles = new Array(riddles.length).fill(false);
+
+      // DOM Elements
+      const riddleEl = document.getElementById("riddle");
+      const answerInput = document.getElementById("answerInput");
+      const submitBtn = document.getElementById("submitBtn");
+      const hintBtn = document.getElementById("hintBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const hintBox = document.getElementById("hintBox");
+      const hintText = document.getElementById("hintText");
+      const feedback = document.getElementById("feedback");
+      const riddleNumber = document.getElementById("riddleNumber");
+      const stats = document.getElementById("stats");
+
+      // Load Riddle
+      function loadRiddle() {
+        const riddle = riddles[currentRiddle];
+        riddleEl.textContent = riddle.question;
+        answerInput.value = "";
+        hintBox.classList.remove("show");
+        feedback.classList.remove("show", "correct", "incorrect");
+
+        // Update counters
+        riddleNumber.textContent = `Riddle ${currentRiddle + 1}/${riddles.length}`;
+        stats.textContent = `Solved: ${solvedCount}/${riddles.length}`;
+
+        // Disable next button if all solved
+        if (solvedCount === riddles.length) {
+          nextBtn.disabled = true;
+        }
+      }
+
+      // Submit Answer
+      function submitAnswer() {
+        const answer = answerInput.value.trim().toLowerCase();
+
+        if (answer === "") {
+          showFeedback("Please enter an answer", "incorrect");
+          return;
+        }
+
+        const riddle = riddles[currentRiddle];
+
+        if (answer === riddle.answer.toLowerCase()) {
+          if (!solvedRiddles[currentRiddle]) {
+            solvedRiddles[currentRiddle] = true;
+            solvedCount++;
+          }
+          showFeedback("Correct! Well done! 🎉", "correct");
+          stats.textContent = `Solved: ${solvedCount}/${riddles.length}`;
+
+          // Auto move to next after 2 seconds
+          setTimeout(() => {
+            if (currentRiddle < riddles.length - 1) {
+              nextRiddle();
+            }
+          }, 2000);
+        } else {
+          showFeedback("Wrong answer. Try again! 🤔", "incorrect");
+        }
+      }
+
+      // Show Hint
+      function showHint() {
+        const riddle = riddles[currentRiddle];
+        hintText.textContent = riddle.hint;
+        hintBox.classList.add("show");
+      }
+
+      // Next Riddle
+      function nextRiddle() {
+        if (currentRiddle < riddles.length - 1) {
+          currentRiddle++;
+          loadRiddle();
+        } else if (solvedCount === riddles.length) {
+          showFeedback(
+            "Congratulations! You solved all riddles! 🏆",
+            "correct",
+          );
+        }
+      }
+
+      // Show Feedback
+      function showFeedback(message, type) {
+        feedback.textContent = message;
+        feedback.classList.add("show", type);
+
+        // Hide feedback after 3 seconds
+        setTimeout(() => {
+          feedback.classList.remove("show", type);
+        }, 3000);
+      }
+
+      // Event Listeners
+      submitBtn.onclick = submitAnswer;
+      hintBtn.onclick = showHint;
+      nextBtn.onclick = nextRiddle;
+
+      answerInput.onkeypress = function (e) {
+        if (e.key === "Enter") {
+          submitAnswer();
+        }
+      };
+
+      // Initialize
+      loadRiddle();
+    </script>
+  </body>
+</html>

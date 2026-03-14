@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quiz & Riddle Game</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+      }
+
+      body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        color: white;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 2.5rem;
+      }
+
+      .nav-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        margin-bottom: 30px;
+      }
+
+      .nav-btn {
+        padding: 15px 30px;
+        font-size: 1.2rem;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+        color: #764ba2;
+        font-weight: bold;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .nav-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .nav-btn.active {
+        background: #764ba2;
+        color: white;
+      }
+
+      .card {
+        background: white;
+        border-radius: 20px;
+        padding: 30px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .footer {
+        text-align: center;
+        margin-top: 30px;
+        color: white;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎮 Quiz & Riddle Game</h1>
+
+      <div class="nav-buttons">
+        <a href="index.html" class="nav-btn active">Home</a>
+        <a href="quiz.html" class="nav-btn">Quiz</a>
+        <a href="riddle.html" class="nav-btn">Riddles</a>
+      </div>
+
+      <div class="card">
+        <h2 style="margin-bottom: 20px; color: #764ba2">Welcome!</h2>
+        <p style="margin-bottom: 15px; line-height: 1.6">
+          Test your knowledge with our fun quiz and solve challenging riddles!
+        </p>
+        <p style="margin-bottom: 15px">📊 Choose from 5 quiz questions</p>
+        <p style="margin-bottom: 15px">🔍 Solve 5 tricky riddles</p>
+        <p style="margin-bottom: 15px">🏆 Track your score and progress</p>
+        <p>💡 Get hints when you're stuck</p>
+      </div>
+
+      <div class="footer">
+        <p>© 2024 Quiz & Riddle Game</p>
+      </div>
+    </div>
+  </body>
+</html>
